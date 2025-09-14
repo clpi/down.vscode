@@ -1,0 +1,33 @@
+{
+  "name": "client",
+  "description": "VS Code extension for Down language server client",
+  "version": "0.0.1",
+  "author": {
+    "name": "Chris Pecunies",
+    "email": "chris@pecunies.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/clpi/down.vscode.git"
+  },
+  "publisher": "vscode",
+  "private": true,
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.100.0",
+    "@vscode/test-electron": "^2.3.9",
+    "@types/bun": "latest"
+  },
+  "dependencies": {
+    "glob": "^11.0.0",
+    "vscode-languageclient": "^9.0.1"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "scripts": {
+
+  }
+}

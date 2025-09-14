@@ -1,0 +1,168 @@
+{
+  "name": "down.vscode",
+  "displayName": "Down",
+  "description": "Markdown note-taking and journaling with a local-first approach.",
+  "author": {
+    "name": "Chris Pecunies",
+    "email": "chris@pecunies.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/clpi/down.vscode.git"
+  },
+  "engines": {
+    "node": "20.18.x",
+    "vscode": "^1.100.0"
+  },
+  "version": "0.0.1",
+  "publisher": "clpi",
+  "scripts": {
+    "watch": "tsc -w -b -p ./",
+    "compile": "tsc -b -p ./",
+    "postinstall": "cd client && npm install && cd ../server && npm install && cd ..",
+    "vscode:prepub": "npm run compile",
+    "lint": "eslint"
+  },
+  "private": true,
+  "devDependencies": {
+    "@types/mocha": "^10.0.7",
+    "@eslint/js": "^9.15.0",
+    "mocha": "^10.6.0",
+    "@types/vscode": "^1.77.0",
+    "typescript": "^5.7.2",
+    "@types/node": "^20.17.7",
+    "@types/vscode-notebook-renderer": "^1.57.8",
+    "@vscode/test-electron": "^2.4.1",
+    "typescript-eslint": "^8.15.0",
+    "@types/bun": "latest"
+  },
+  "activationEvents": [
+    "onLanguage:plaintext",
+    "onLanguage:mdx",
+    "onLanguage:down",
+    "onLanguage:markdown"
+  ],
+  "dependencies": {
+    "vscode-languageclient": "^9.0.1",
+    "vscode-uri": "latest",
+    "vscode-languageserver-types": "^3.17.3"
+  },
+  "keywords": [],
+  "categories": [
+    "Other"
+  ],
+  "main": "./client/out/extension.js",
+  "contributes": {
+    "configuration": {
+      "type": "object",
+      "title": "Down configuration",
+      "properties": {
+        "down.enable": {
+          "scope": "resource",
+          "type": "boolean",
+          "default": true,
+          "description": "Enable Down for the current workspace."
+        },
+        "down.workspaces.default": {
+          "scope": "resource",
+          "type": "string",
+          "default": "",
+          "description": "The default workspace to use. If empty, the first workspace found will be used."
+        },
+        "down.lsp.enable": {
+          "scope": "resource",
+          "type": "boolean",
+          "default": true,
+          "description": "Enable the Down language server for the current workspace."
+        },
+        "down.workspaces": {
+          "scope": "resource",
+          "type": "array",
+          "default": [],
+          "description": "List of workspaces. Each workspace is a path to a directory containing Down notes.",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "grammars": [
+      {
+        "language": "down",
+        "scopeName": "text.down.basic",
+        "path": "./syntaxes/down.tmLanguage.json"
+      }
+    ],
+    "languages": [
+      {
+        "id": "down",
+        "extensions": [
+          ".down",
+          ".do"
+        ]
+      }
+    ],
+    "notebookRenderer": [
+      {
+        "id": "down-notebook-renderer",
+        "viewType": "down-notebook",
+        "displayName": "Down Notebook",
+        "selector": [
+          {
+            "filenamePattern": "*.down"
+          }
+        ],
+        "entrypoint": "./client/out/notebookRenderer.js",
+        "preloads": [
+          "./client/out/notebookPreload.js"
+        ]
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "down.today",
+          "title": "Down: Open Today",
+          "icon": "$(calendar)"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "down.sync",
+        "title": "Down: Sync",
+        "icon": "$(sync)"
+      },
+      {
+        "command": "down.index",
+        "title": "Down: Workspace index",
+        "icon": "$(list-unordered)"
+      },
+      {
+        "command": "down.workspaces",
+        "title": "Down: Workspace select",
+        "icon": "$(briefcase)"
+      },
+      {
+        "command": "down.today",
+        "icon": "$(calendar)",
+        "title": "Down: Open Today"
+      },
+      {
+        "command": "down.yesterday",
+        "icon": "$(calendar)",
+        "title": "Down: Open Yesterday"
+      },
+      {
+        "command": "down.tomorrow",
+        "icon": "$(calendar)",
+        "title": "Down: Open Tomorrow"
+      },
+      {
+        "command": "down.calendar",
+        "icon": "$(calendar)",
+        "title": "Down: Open Calendar"
+      }
+    ]
+  }
+}

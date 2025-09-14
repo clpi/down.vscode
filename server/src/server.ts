@@ -1,0 +1,1 @@
+import { TextDocument } from 'vscode-languageserver-textdocument';

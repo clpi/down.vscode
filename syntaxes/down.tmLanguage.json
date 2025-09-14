@@ -1,0 +1,37 @@
+{
+  "name": "down",
+  "scopeName": "text.down.basic",
+  "injections": {},
+  "patterns": [
+    {
+      "include": "#comments"
+    },
+    {
+      "include": "#strings"
+    },
+    {
+      "include": "#keywords"
+    },
+    {
+      "include": "#numbers"
+    },
+    {
+      "include": "#functions"
+    },
+    {
+      "include": "#variables"
+    },
+    {
+      "include": "#operators"
+    },
+    {
+      "include": "#brackets"
+    },
+    {
+      "include": "#punctuation"
+    },
+    {
+      "include": "#xml-processing"
+    }
+  ]
+}
